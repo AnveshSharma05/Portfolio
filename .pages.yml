@@ -51,6 +51,11 @@ content:
               label: Projects in Progress
             - name: work
               label: Projects at Work
+      - name: showcase
+        label: Show in image strip
+        type: boolean
+        default: true
+        description: Turn off to leave this project out of the scrolling strip of images under the intro.
       - name: order
         label: Order
         type: number

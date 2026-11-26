@@ -2,6 +2,7 @@
 title: "Senior Design: Drone For Aquatic Plant Monitoring"
 category: Click to see current progress
 section: in-progress
+showcase: false
 order: 4
 image: /images/projects/inprogress-1.jpg
 imageAlt: Working on the project this year!

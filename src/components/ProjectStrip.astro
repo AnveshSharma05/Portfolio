@@ -1,0 +1,180 @@
+---
+// A horizontal strip of project images under the intro.
+// Drag the scrollbar, swipe, or use the arrow buttons. Each image opens its project.
+import { url } from '../lib/url';
+
+interface Item {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt?: string;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="strip" aria-label="Project images">
+    <div class="wrap strip-bar">
+      <p class="hint">Scroll through my work</p>
+      <div class="arrows">
+        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Scroll right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+    <ul class="track" tabindex="0" aria-label="Project images, scroll sideways">
+      {items.map((p) => (
+        <li>
+          <a href={url(`/projects/${p.id}/`)}>
+            <img src={url(p.image)} alt={p.imageAlt || p.title} loading="lazy" width="900" height="600" />
+            <span class="caption">{p.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.strip').forEach((strip) => {
+    const track = strip.querySelector<HTMLElement>('.track');
+    if (!track) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.querySelectorAll<HTMLButtonElement>('.arrow').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = Number(btn.dataset.dir);
+        track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  });
+</script>
+
+<style>
+  .strip {
+    padding-block: clamp(1.75rem, 4vw, 2.75rem) clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .strip-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .hint {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .arrows {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold-deep);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+  }
+  .arrow:hover {
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
+    border-color: var(--gold);
+  }
+  .arrow svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The strip lines up with the page's left edge and runs off the right side */
+  .track {
+    --edge: max(var(--gutter), calc((100vw - var(--page-width)) / 2 + var(--gutter)));
+    display: flex;
+    gap: clamp(0.9rem, 2vw, 1.5rem);
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--edge) 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-deep) color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .track::-webkit-scrollbar {
+    height: 8px;
+  }
+  .track::-webkit-scrollbar-track {
+    background: color-mix(in srgb, var(--line) 70%, transparent);
+    border-radius: 4px;
+  }
+  .track::-webkit-scrollbar-thumb {
+    background: var(--gold-deep);
+    border-radius: 4px;
+  }
+  .track li {
+    flex: 0 0 auto;
+    width: clamp(260px, 36vw, 480px);
+    scroll-snap-align: start;
+  }
+  .track a {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+  }
+  .track img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1rem 0.8rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: var(--text);
+    background: linear-gradient(to top, color-mix(in srgb, var(--black) 88%, transparent), transparent);
+  }
+  .track a:hover,
+  .track a:focus-visible {
+    border-color: var(--gold);
+  }
+  .track a:hover img {
+    transform: scale(1.03);
+  }
+  .track a:hover .caption {
+    color: var(--gold);
+  }
+  @media (max-width: 560px) {
+    .track li {
+      width: 78vw;
+    }
+    .hint {
+      font-size: 1rem;
+    }
+  }
+</style>

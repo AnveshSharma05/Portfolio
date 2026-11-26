@@ -2,6 +2,7 @@
 title: "Research: Material Robotics Lab"
 category: Sensor Design
 section: work
+showcase: false
 order: 4
 image: /images/projects/updating-1.png
 imageAlt: Will update project soon!

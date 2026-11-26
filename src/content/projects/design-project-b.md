@@ -2,6 +2,7 @@
 title: Glucose Sensor BE511
 category: Click to see current progress
 section: in-progress
+showcase: false
 order: 4
 image: /images/projects/inprogress.jpg
 imageAlt: Currently Designing the Sensor
