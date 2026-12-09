@@ -7,11 +7,13 @@ order: 4
 image: /images/projects/inprogress-1.jpg
 gallery:
   - /images/projects/image-34.png
-  - /images/projects/image-35.png
-  - /images/projects/image-36.png
+  - /images/projects/img-4201.jpeg
+  - /images/projects/img-4200.jpeg
+  - /images/projects/unnamed.jpg
 imageAlt: Working on the project this year!
-summary: "We are designing a drone to make Eelgrass (vital plant for ecosystem)
-  monitoring easier. "
+summary: >-
+  We are designing a drone to make Eelgrass (vital plant for ecosystem)
+  monitoring easier. 
 role: Student Engineer
 team: Team of 5
 timeline: Fall 2026 - Current
