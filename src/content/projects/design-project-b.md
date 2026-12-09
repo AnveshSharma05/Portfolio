@@ -5,6 +5,9 @@ section: in-progress
 showcase: false
 order: 4
 image: /images/projects/inprogress.jpg
+gallery:
+  - /images/projects/img-4219.jpeg
+  - /images/projects/img-4128.jpeg
 imageAlt: Currently Designing the Sensor
 summary: "A really cool project where we get to design a glucose sensor. "
 role: Student Engineer
