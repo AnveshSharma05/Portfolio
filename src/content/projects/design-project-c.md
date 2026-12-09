@@ -13,7 +13,8 @@ gallery:
 imageAlt: Working on the project this year!
 summary: >-
   We are designing a drone to make Eelgrass (vital plant for ecosystem)
-  monitoring easier. 
+  monitoring easier. The work displayed is that of the team as a whole! I will
+  update work on my specific role towards the end of the project. 
 role: Student Engineer
 team: Team of 5
 timeline: Fall 2026 - Current
