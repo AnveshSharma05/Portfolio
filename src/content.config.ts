@@ -20,6 +20,15 @@ const projects = defineCollection({
     summary: text(''),
     image: text('/images/projects/untitled-project.svg'),
     imageAlt: text(''),
+    // Optional collage on the home page card: up to 4 images
+    gallery: z
+      .union([z.array(z.string().nullish()), z.string()])
+      .nullish()
+      .transform((v) =>
+        (Array.isArray(v) ? v : v ? [v] : [])
+          .filter((x): x is string => typeof x === 'string' && x.trim() !== '')
+          .slice(0, 4),
+      ),
     // Which home page section: projects, in-progress or work (anything else counts as projects)
     section: z
       .string()

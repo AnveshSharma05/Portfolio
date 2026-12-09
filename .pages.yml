@@ -68,6 +68,16 @@ content:
           media: images
           path: public/images/projects
           rename: safe
+      - name: gallery
+        label: Card images (collage)
+        type: image
+        description: Optional. Pick 2 to 4 images to show as a collage on the home page card instead of the main image. The main image is still used at the top of the project page.
+        options:
+          multiple: { max: 4 }
+          unique: true
+          media: images
+          path: public/images/projects
+          rename: safe
       - name: imageAlt
         label: Image description
         type: string

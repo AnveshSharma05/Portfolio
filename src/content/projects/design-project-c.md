@@ -5,6 +5,10 @@ section: in-progress
 showcase: false
 order: 4
 image: /images/projects/inprogress-1.jpg
+gallery:
+  - /images/projects/image-34.png
+  - /images/projects/image-35.png
+  - /images/projects/image-36.png
 imageAlt: Working on the project this year!
 summary: "We are designing a drone to make Eelgrass (vital plant for ecosystem)
   monitoring easier. "
