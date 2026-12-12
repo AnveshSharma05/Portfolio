@@ -4,7 +4,7 @@
 import { url } from '../lib/url';
 
 interface Item {
-  id: string;
+  href: string;
   title: string;
   image: string;
   imageAlt?: string;
@@ -31,7 +31,7 @@ const { items } = Astro.props;
     <ul class="track" tabindex="0" aria-label="Project images, scroll sideways">
       {items.map((p) => (
         <li>
-          <a href={url(`/projects/${p.id}/`)}>
+          <a href={url(p.href)}>
             <img src={url(p.image)} alt={p.imageAlt || p.title} loading="lazy" width="900" height="600" />
             <span class="caption">{p.title}</span>
           </a>

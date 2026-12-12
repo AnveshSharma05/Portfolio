@@ -1,20 +1,22 @@
 ---
 import { url } from '../lib/url';
-import { getCollection } from 'astro:content';
 import { site } from '../lib/site';
-const used = new Set((await getCollection('projects')).map((p) => p.data.section));
+import { getProjects, rootFor, type Mode } from '../lib/projects';
+const { mode = 'public' } = Astro.props as { mode?: Mode };
+const root = rootFor(mode);
+const used = new Set((await getProjects(mode)).map((p) => p.data.section));
 const links = [
-  ...(used.has('projects') ? [{ href: '/#projects', label: 'Projects' }] : []),
-  ...(used.has('in-progress') ? [{ href: '/#in-progress', label: 'In progress' }] : []),
-  ...(used.has('work') ? [{ href: '/#work', label: 'Work' }] : []),
+  ...(used.has('projects') ? [{ href: `${root}/#projects`, label: 'Projects' }] : []),
+  ...(used.has('in-progress') ? [{ href: `${root}/#in-progress`, label: 'In Progress' }] : []),
+  ...(used.has('work') ? [{ href: `${root}/#work`, label: 'Work' }] : []),
   ...(site.resume ? [{ href: site.resume, label: 'Resume' }] : []),
-  { href: '/#contact', label: 'Contact' },
+  { href: `${root}/#contact`, label: 'Contact' },
 ];
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="mark" href={url('/')}>{site.name}</a>
+    <a class="mark" href={url(`${root}/`)}>{site.name}</a>
     <nav aria-label="Main">
       <ul>
         {links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}

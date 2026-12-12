@@ -11,6 +11,16 @@ Built with Astro and published free with GitHub Pages. Every time you save (comm
 
 The editor is set up by `.pages.yml` in this repository.
 
+## Hidden projects and the secret preview link
+
+Each project has a **Visibility** setting in Pages CMS:
+
+- **Public**: on the site for everyone.
+- **Hidden**: left off the public site, and shown only at your secret preview link, `https://anveshsharma05.github.io/Portfolio/preview/KEY/` (KEY is the **Secret preview key** in Home page & settings).
+- **Draft**: not published anywhere.
+
+Change the key to turn old preview links off. The repository itself is public, so anything you save, hidden projects included, can be read on GitHub. Don't put confidential material in it.
+
 ## Where things live
 
 | What you want to change | File |

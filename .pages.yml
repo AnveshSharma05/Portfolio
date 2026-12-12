@@ -23,7 +23,7 @@ content:
       template: "{primary}.md"
       field: create
     view:
-      fields: [title, section, category, order]
+      fields: [title, visibility, section, order]
       primary: title
       sort: [order, title]
       default:
@@ -39,6 +39,18 @@ content:
         label: Category
         type: string
         description: A word or two, e.g. Hardware, Design, Research, Machine learning.
+      - name: visibility
+        label: Visibility
+        type: select
+        description: Hidden projects only appear on your secret preview link (set in Home page & settings). Drafts aren't published anywhere.
+        options:
+          values:
+            - name: public
+              label: Public (everyone)
+            - name: hidden
+              label: Hidden (secret preview link only)
+            - name: draft
+              label: Draft (not published)
       - name: section
         label: Section
         type: select
@@ -199,6 +211,10 @@ content:
           path: public/files
           extensions: [pdf]
           rename: safe
+      - name: preview_key
+        label: Secret preview key
+        type: string
+        description: "Your private preview lives at https://anveshsharma05.github.io/Portfolio/preview/KEY/ and shows hidden projects. Letters, numbers and dashes only. Change it to turn old links off; leave it empty to turn previews off."
       - name: seo_description
         label: Search engine description
         type: text

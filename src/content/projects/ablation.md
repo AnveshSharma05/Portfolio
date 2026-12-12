@@ -1,6 +1,7 @@
 ---
 title: AtriCure Co-op
 category: Medical devices
+visibility: hidden
 section: work
 showcase: false
 order: 3

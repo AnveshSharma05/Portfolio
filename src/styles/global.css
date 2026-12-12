@@ -92,6 +92,14 @@ p {
   padding-inline: var(--gutter);
 }
 
+.preview-banner {
+  background: var(--purple);
+  color: #fff;
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 0.45rem var(--gutter);
+}
+
 .skip-link {
   position: absolute;
   left: -999px;

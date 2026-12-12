@@ -10,13 +10,15 @@ import '@fontsource/hanken-grotesk/600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import type { Mode } from '../lib/projects';
 
 interface Props {
   title?: string;
   description?: string;
+  mode?: Mode;
 }
 
-const { title = site.name, description = site.seo_description } = Astro.props;
+const { title = site.name, description = site.seo_description, mode = 'public' } = Astro.props;
 const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const bg = safeColor(site.color_background, '#08070b');
 const theme = `html:root{--gold:${safeColor(site.color_gold, '#d9b45b')};--purple:${safeColor(site.color_purple, '#8a63d2')};--black:${bg};}`;
@@ -29,13 +31,17 @@ const theme = `html:root{--gold:${safeColor(site.color_gold, '#d9b45b')};--purpl
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {mode === 'preview' && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content={bg} />
     <style set:html={theme}></style>
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    {mode === 'preview' && (
+      <div class="preview-banner">Private preview. Projects marked hidden are visible here, but not on your public site.</div>
+    )}
+    <Header mode={mode} />
     <main id="main">
       <slot />
     </main>

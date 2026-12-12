@@ -1,0 +1,12 @@
+---
+// Secret preview of the whole site, including hidden projects.
+// Lives at /preview/<preview key>/. Change the key in Pages CMS to turn old links off.
+import HomePage from '../../../components/HomePage.astro';
+import { previewKey } from '../../../lib/projects';
+
+export function getStaticPaths() {
+  return previewKey ? [{ params: { key: previewKey } }] : [];
+}
+---
+
+<HomePage mode="preview" />

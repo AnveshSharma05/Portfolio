@@ -1,6 +1,7 @@
 ---
 title: "Research: Material Robotics Lab"
 category: Sensor Design
+visibility: hidden
 section: work
 showcase: false
 order: 4

@@ -34,6 +34,11 @@ const projects = defineCollection({
       .string()
       .nullish()
       .transform((v) => (v === 'in-progress' || v === 'work' ? v : 'projects')),
+    // public = everyone, hidden = secret preview link only, draft = not published
+    visibility: z
+      .string()
+      .nullish()
+      .transform((v) => (v === 'hidden' || v === 'draft' ? v : 'public')),
     // false = leave this project out of the scrolling image strip
     showcase: z.boolean().nullish().transform((v) => v ?? true),
     order: z.coerce.number().nullish().transform((v) => (typeof v === 'number' && !Number.isNaN(v) ? v : 100)),

@@ -23,6 +23,7 @@ const defaults = {
   linkedin: '',
   resume: '',
   seo_description: '',
+  preview_key: '',
   color_gold: '#d9b45b',
   color_purple: '#8a63d2',
   color_background: '#08070b',

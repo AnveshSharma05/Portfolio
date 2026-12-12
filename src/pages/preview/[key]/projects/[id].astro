@@ -1,0 +1,16 @@
+---
+import ProjectPage from '../../../../components/ProjectPage.astro';
+import { getProjects, previewKey } from '../../../../lib/projects';
+
+export async function getStaticPaths() {
+  if (!previewKey) return [];
+  const list = await getProjects('preview');
+  return list.map((project, i) => ({
+    params: { key: previewKey, id: project.id },
+    props: { project, next: list[(i + 1) % list.length] },
+  }));
+}
+const { project, next } = Astro.props;
+---
+
+<ProjectPage project={project} next={next} mode="preview" />
